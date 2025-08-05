@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOokStore</title>
+</head>
+<body >
+    <h1 >
+        Books Store 
+    </h1>
+
+    <a href="{% url 'create_book' %}">Add a Book here </a>
+    <br>
+    <br>
+
+    {% for item in book %}
+    <br>
+    <li>
+      <strong>{{item.title}} and the author is {{item.author}}</strong>
+      <a href="{% url 'update_book' item.id %}">EDit these Book </a>||
+       <a href="{% url 'delete_book' item.id %}">Delete these Book  </a>
+    </li>
+        
+    {% endfor %}
+
+   
+
+
+    
+</body>
+</html>
